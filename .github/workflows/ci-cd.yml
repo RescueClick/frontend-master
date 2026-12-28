@@ -52,7 +52,6 @@ jobs:
 
   deploy-vps:
     needs: build-frontend
-    if: ${{ secrets.VPS_HOST != '' && secrets.VPS_USER != '' && secrets.VPS_SSH_KEY != '' }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
