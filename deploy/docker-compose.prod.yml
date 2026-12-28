@@ -1,6 +1,8 @@
 # Production Docker Compose for DhanSource Frontend (EC2 13.201.77.24)
 # Serves static Vite build via Nginx on 127.0.0.1:7015
 
+name: dhansource-frontend
+
 services:
   web:
     image: ${DHANSOURCE_FRONTEND_IMAGE:-ghcr.io/rescueclick/dhansource-frontend:latest}

@@ -7,12 +7,15 @@ COMPOSE_FILE="$SCRIPT_DIR/docker-compose.prod.yml"
 
 cd "$APP_DIR"
 
-if [ -n "${GITHUB_TOKEN:-}" ] && [ -n "${GHCR_USER:-}" ]; then
-  echo "$GITHUB_TOKEN" | docker login ghcr.io -u "$GHCR_USER" --password-stdin
-fi
-
 echo "Pulling frontend image..."
-docker compose -f "$COMPOSE_FILE" pull
+if ! docker compose -f "$COMPOSE_FILE" pull; then
+  if [ -n "${GITHUB_TOKEN:-}" ] && [ -n "${GHCR_USER:-}" ]; then
+    echo "$GITHUB_TOKEN" | docker login ghcr.io -u "$GHCR_USER" --password-stdin
+    docker compose -f "$COMPOSE_FILE" pull
+  else
+    exit 1
+  fi
+fi
 
 echo "Starting dhansource-web container..."
 docker compose -f "$COMPOSE_FILE" up -d --remove-orphans
